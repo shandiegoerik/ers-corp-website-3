@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Staging — ERS Subaru Jakarta</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.admin-note{background:#fff8e1;border:1px solid #e3c878;border-radius:4px;padding:14px 18px;margin:20px 0}
+.admin-grid{display:grid;gap:24px}
+.admin-card{background:#fff;border:1px solid #dfe3e8;border-radius:4px;padding:22px}
+.admin-card h2{margin-top:0;color:#013369;font-size:20px}
+.admin-card label{display:grid;gap:6px;font-weight:600;font-size:15px;margin-bottom:12px}
+.admin-card input,.admin-card textarea{font:inherit;padding:9px 12px;border:1px solid #dfe3e8;border-radius:4px;width:100%}
+.admin-card table input{width:180px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="section-title" style="margin-top:24px">Admin Staging — ERS Subaru Jakarta</h1>
+<div class="admin-note">
+<strong>Versi staging.</strong> Halaman ini adalah editor lokal untuk mencoba alur update konten:
+ubah harga, promo, banner, atau popup, lalu unduh <code>content.json</code> dan jalankan
+<code>python3 build.py</code> untuk menerbitkan ulang halaman statis. Halaman ini belum memiliki
+login server dan tidak boleh dijadikan admin produksi sebelum CMS server (login, database,
+upload media) dipasang di STB.
+</div>
+<div class="toolbar">
+<button class="btn" type="button" id="download">Unduh content.json</button>
+<label class="btn secondary" style="cursor:pointer">Impor content.json
+<input type="file" id="import" accept="application/json" hidden>
+</label>
+<span id="status" class="note" role="status"></span>
+</div>
+<div class="admin-grid">
+<section class="admin-card">
+<h2>Editor Harga (semua varian)</h2>
+<p class="note">Harga dalam Rupiah, tanpa titik. Setelah mengubah harga, perbarui juga tanggal verifikasi harga di bawah.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Model</th><th>Varian</th><th>Harga (IDR)</th></tr></thead>
+<tbody id="price-rows"></tbody>
+</table></div>
+<label style="margin-top:14px">Tanggal verifikasi harga
+<input type="date" id="price-date">
+</label>
+</section>
+<section class="admin-card">
+<h2>Pengaturan Situs</h2>
+<label>Nama sales <input type="text" id="set-sales"></label>
+<label>Nomor WhatsApp (format 62...) <input type="text" id="set-wa" inputmode="numeric"></label>
+<label>Nama dealer <input type="text" id="set-dealer"></label>
+<label>Alamat showroom <input type="text" id="set-address"></label>
+</section>
+<section class="admin-card">
+<h2>Banner Beranda</h2>
+<label>Judul <input type="text" id="hero-title"></label>
+<label>Deskripsi <textarea id="hero-desc" rows="3"></textarea></label>
+<label>URL gambar <input type="url" id="hero-image"></label>
+</section>
+<section class="admin-card">
+<h2>Popup Event</h2>
+<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="popup-enabled" style="width:auto"> Aktifkan popup event</label>
+<label>Judul popup <input type="text" id="popup-title"></label>
+<label>Teks popup <textarea id="popup-text" rows="2"></textarea></label>
+<label>URL gambar popup <input type="url" id="popup-image"></label>
+</section>
+<section class="admin-card">
+<h2>Tambah Promo</h2>
+<label>Judul promo <input type="text" id="promo-title"></label>
+<label>Deskripsi <textarea id="promo-desc" rows="2"></textarea></label>
+<label>Tanggal mulai <input type="date" id="promo-start"></label>
+<label>Tanggal selesai <input type="date" id="promo-end"></label>
+<label>Syarat &amp; ketentuan <textarea id="promo-terms" rows="2"></textarea></label>
+<button class="btn" type="button" id="promo-add">Tambah Promo</button>
+<ul id="promo-list"></ul>
+</section>
+</div>
+</div>
+<script src="admin.js" defer></script>
+</body>
+</html>

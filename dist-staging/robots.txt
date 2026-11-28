@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /subaru-staging/
+Disallow: /subaru-staging/admin/
+Sitemap: https://ers-corp.my.id/subaru-staging/sitemap.xml
