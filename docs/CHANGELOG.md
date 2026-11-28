@@ -6,7 +6,9 @@
 - Halaman: beranda, katalog model + 6 halaman detail, daftar harga, promo,
   teknologi + 4 detail, berita + 3 artikel, tentang, kontak, privasi, 404.
 - Filter kategori model, komposer test drive via WhatsApp, tombol WhatsApp
-  melayang, popup event yang dapat dikonfigurasi (nonaktif secara default).
+  melayang, popup info terbaru yang dapat dikonfigurasi (aktif dengan konten
+  generik; judul, teks, dan gambar dapat diganti untuk event/promo
+  terverifikasi).
 - SEO: judul/meta unik, canonical, Open Graph, JSON-LD, sitemap, robots.
 - Editor admin staging berbasis browser dengan ekspor/impor `content.json`.
 - Dokumentasi audit, arsitektur, design system, sumber konten, deployment,
