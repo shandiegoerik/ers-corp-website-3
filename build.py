@@ -354,7 +354,7 @@ class Site:
         ld = {
             "@context": "https://schema.org",
             "@type": "Product",
-            "name": f"Subaru {vehicle['name']}",
+            "name": vehicle["name"] if vehicle["name"].startswith("Subaru ") else f"Subaru {vehicle['name']}",
             "description": vehicle["description"],
             "image": vehicle["image"],
             "offers": {
@@ -365,8 +365,8 @@ class Site:
             },
         }
         return self.layout(
-            f"Subaru {vehicle['name']} — Harga {format_idr(start_price)} & Spesifikasi | Mas Erik",
-            f"Harga Subaru {vehicle['name']} mulai {format_idr(start_price)} ({s['priceRegion']}), spesifikasi utama, dan test drive di Plaza Subaru Kebon Jeruk.",
+            f"{vehicle['name'] if vehicle['name'].startswith('Subaru ') else 'Subaru ' + vehicle['name']} — Harga {format_idr(start_price)} & Spesifikasi | Mas Erik",
+            f"Harga {vehicle['name'] if vehicle['name'].startswith('Subaru ') else 'Subaru ' + vehicle['name']} mulai {format_idr(start_price)} ({s['priceRegion']}), spesifikasi utama, dan test drive di Plaza Subaru Kebon Jeruk.",
             f"model/{vehicle['slug']}/", body, current="model/", json_ld=ld, og_image=vehicle["image"])
 
     def page_prices(self):
