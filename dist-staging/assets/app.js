@@ -70,24 +70,33 @@
         close.textContent = "×";
         box.appendChild(close);
         if (cfg.image) {
+          box.classList.add("image-only");
+          var imageLink = document.createElement("a");
+          imageLink.className = "popup-image-link";
+          imageLink.href = cfg.ctaHref;
+          imageLink.target = "_blank";
+          imageLink.rel = "noopener";
+          imageLink.setAttribute("aria-label", (cfg.ctaLabel || "Chat WhatsApp") + (cfg.title ? ": " + cfg.title : ""));
           var img = document.createElement("img");
           img.src = cfg.image;
           img.alt = cfg.title || "Info Subaru";
-          box.appendChild(img);
+          imageLink.appendChild(img);
+          box.appendChild(imageLink);
+        } else {
+          var h = document.createElement("h2");
+          h.textContent = cfg.title || "";
+          box.appendChild(h);
+          var p = document.createElement("p");
+          p.textContent = cfg.text || "";
+          box.appendChild(p);
+          var cta = document.createElement("a");
+          cta.className = "btn wa";
+          cta.href = cfg.ctaHref;
+          cta.target = "_blank";
+          cta.rel = "noopener";
+          cta.textContent = cfg.ctaLabel || "Chat WhatsApp";
+          box.appendChild(cta);
         }
-        var h = document.createElement("h2");
-        h.textContent = cfg.title || "";
-        box.appendChild(h);
-        var p = document.createElement("p");
-        p.textContent = cfg.text || "";
-        box.appendChild(p);
-        var cta = document.createElement("a");
-        cta.className = "btn wa";
-        cta.href = cfg.ctaHref;
-        cta.target = "_blank";
-        cta.rel = "noopener";
-        cta.textContent = cfg.ctaLabel || "Chat WhatsApp";
-        box.appendChild(cta);
         backdrop.appendChild(box);
         document.body.appendChild(backdrop);
         sessionStorage.setItem("ers-popup-seen", "1");

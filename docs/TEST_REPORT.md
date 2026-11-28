@@ -21,7 +21,9 @@ produksi.
   diblokir di robots.txt.
 - Ukuran aset: CSS 9.655 byte (target PRD < 50 KB), JS 4.398 byte
   (target PRD < 80 KB).
-- Popup event: nonaktif secara default pada hasil build.
+- Popup info terbaru: aktif; jika gambar terisi tampil sebagai gambar penuh
+  yang dapat diklik ke WhatsApp, sekali per sesi, dan dapat ditutup dengan
+  tombol X, klik di luar, atau Esc.
 - Logika promo: pengujian dengan data uji menunjukkan promo aktif tampil,
   sedangkan promo kedaluwarsa dan promo draft tidak ditampilkan.
 - HTTP lokal: server statis lokal mengembalikan status 200 untuk beranda,

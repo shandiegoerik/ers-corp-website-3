@@ -21,9 +21,11 @@ atau staging terbatas, bukan sebagai admin produksi.
 ## Mengubah banner dan popup
 
 - Banner beranda: ubah judul, deskripsi, dan URL gambar pada bagian Banner.
-- Popup event: aktifkan centang, isi judul/teks/gambar. Popup tampil sekali
-  per sesi kunjungan dan dapat ditutup dengan tombol X, klik di luar, atau
-  tombol Esc.
+- Popup info terbaru: aktifkan centang dan isi URL gambar. Jika gambar
+  terisi, popup tampil sebagai gambar penuh; klik gambar membuka WhatsApp.
+  Judul dipakai sebagai teks alternatif gambar, sedangkan teks menjadi
+  cadangan jika gambar kosong. Popup tampil sekali per sesi kunjungan dan
+  dapat ditutup dengan tombol X, klik di luar, atau tombol Esc.
 
 ## Admin produksi
 

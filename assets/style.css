@@ -153,7 +153,10 @@ form.composer input,form.composer select,form.composer textarea{font:inherit;pad
 .popup h2{margin:0 36px 10px 0;color:var(--blue);font-size:22px}
 .popup p{color:var(--muted);margin:0 0 20px}
 .popup img{border-radius:var(--radius);margin-bottom:16px}
-.popup-close{position:absolute;top:10px;right:10px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);width:36px;height:36px;font-size:18px;cursor:pointer;line-height:1}
+.popup.image-only{padding:0;overflow:hidden;max-width:min(92vw,520px);background:#fff}
+.popup-image-link{display:block;line-height:0}
+.popup.image-only img{width:100%;height:auto;max-height:82vh;object-fit:contain;display:block;margin:0;border-radius:0;background:#fff}
+.popup-close{position:absolute;top:10px;right:10px;z-index:2;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--radius);width:36px;height:36px;font-size:18px;cursor:pointer;line-height:1}
 
 /* Empty state */
 .empty{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:26px;color:var(--muted)}
