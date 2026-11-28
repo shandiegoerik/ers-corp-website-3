@@ -30,6 +30,8 @@
 ## CMS produksi (milestone berikutnya)
 
 Skema SQLite tersedia di `schema.sql` (settings, vehicles, variants,
-promotions, banners, articles, media, revisions). Implementasi login,
-upload media, dan publish atomik di STB menunggu hasil discovery STB dan
-persetujuan pemilik, sesuai aturan PRD.
+promotions, banners, articles, media, revisions). Discovery STB selesai
+(lihat `STB_DISCOVERY.md`): Python 3.13 dengan modul `sqlite3` siap tanpa
+instalasi tambahan, sedangkan PHP-FPM aktif tetapi ekstensi SQLite PHP
+belum terpasang. Implementasi login, upload media, dan publish atomik
+menunggu pilihan jalur CMS dan persetujuan pemilik, sesuai aturan PRD.

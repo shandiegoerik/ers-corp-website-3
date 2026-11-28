@@ -7,11 +7,13 @@
 - Editor admin staging berbasis browser.
 - Verifikasi lokal (link, harga, WhatsApp, SEO, logika promo, HTTP).
 
-## Milestone 2 — Uji staging di STB (menunggu persetujuan pemilik)
+## Milestone 2 — Uji staging di STB (selesai 29 November 2026)
 
-- Deploy hasil build ke subfolder staging di STB.
-- Periksa tampilan mobile/desktop dan performa pada hosting sebenarnya.
-- Cek ketersediaan PHP/SQLite atau Python di STB untuk CMS produksi.
+- Deploy hasil build ke subfolder staging di STB dan verifikasi publik.
+- Periksa tampilan desktop dan performa lokal STB; pemeriksaan visual
+  mobile oleh pemilik tetap dianjurkan sebelum cutover.
+- Discovery PHP/SQLite/Python selesai; hasil dan rekomendasi CMS ada di
+  `STB_DISCOVERY.md`.
 
 ## Milestone 3 — CMS produksi (setelah discovery STB)
 
