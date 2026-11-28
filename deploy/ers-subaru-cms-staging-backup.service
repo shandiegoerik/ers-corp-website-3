@@ -1,0 +1,15 @@
+[Unit]
+Description=Backup ERS Subaru CMS Staging database
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/ers-corp.my.id/subaru-staging-repo
+EnvironmentFile=/etc/ers-subaru-cms-staging.env
+ExecStart=/usr/bin/python3 /var/www/ers-corp.my.id/subaru-staging-repo/cms/cms.py backup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/ers-corp.my.id/private/subaru-cms-staging

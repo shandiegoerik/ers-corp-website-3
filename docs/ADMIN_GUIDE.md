@@ -27,8 +27,12 @@ atau staging terbatas, bukan sebagai admin produksi.
   cadangan jika gambar kosong. Popup tampil sekali per sesi kunjungan dan
   dapat ditutup dengan tombol X, klik di luar, atau tombol Esc.
 
-## Admin produksi
+## CMS staging Python
 
-Login server, database, upload media, dan publish otomatis adalah
-milestone berikutnya setelah discovery STB. Skema databasenya sudah
-disiapkan di `schema.sql`.
+CMS server staging tersedia di `/subaru-staging-admin/` pada STB setelah
+deploy CMS. Admin pertama dibuat melalui halaman setup dengan kode setup
+satu kali dari operator. Setelah login, admin dapat mengubah pengaturan,
+harga, banner, popup, dan promo; mengupload media aman; lalu publish ke
+staging. Publish membuat backup database dan rilis statis baru secara
+atomik, dengan rollback ke rilis sebelumnya. CMS ini masih staging dan
+belum menggantikan website produksi `/subaru`.

@@ -15,10 +15,10 @@
 - Discovery PHP/SQLite/Python selesai; hasil dan rekomendasi CMS ada di
   `STB_DISCOVERY.md`.
 
-## Milestone 3 — CMS produksi (setelah discovery STB)
+## Milestone 3 — CMS staging Python (dibangun 29 November 2026)
 
 - Login admin aman, database SQLite (`schema.sql`), upload media aman.
-- Publish atomik dengan rollback dan backup/restore teruji.
+- Publish atomik ke staging dengan rollback dan backup database.
 - Cutover `/subaru` dari Next.js ke statis hanya setelah persetujuan pemilik.
 
 ## Milestone 4 — Konten produksi

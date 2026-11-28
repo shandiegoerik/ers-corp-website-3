@@ -58,6 +58,13 @@ class Site:
         digest = hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
         return f"{self.url(path)}?v={digest}"
 
+    def media_url(self, path, absolute=False):
+        value = str(path or "")
+        if not value or value.startswith(("http://", "https://", "data:")):
+            return value
+        url = value if value.startswith("/") else self.url(value)
+        return self.origin + url if absolute else url
+
     def nav(self, current):
         items = [
             ("", "Beranda"),
@@ -82,7 +89,7 @@ class Site:
         popup = self.data.get("popup", {})
         popup_cfg = {
             "enabled": bool(popup.get("enabled")),
-            "image": popup.get("image", ""),
+            "image": self.media_url(popup.get("image", "")),
             "title": popup.get("title", ""),
             "text": popup.get("text", ""),
             "ctaLabel": popup.get("ctaLabel", "Chat WhatsApp"),
@@ -169,7 +176,7 @@ class Site:
         start_price = min(v["price"] for v in vehicle["variants"])
         msg = f"Halo Mas Erik, saya ingin mengetahui informasi harga dan promo Subaru {vehicle['name']}. Mohon informasinya. Terima kasih."
         return f"""<article class="model-card" data-category="{esc(vehicle['category'])}">
-<div class="car-frame"><img src="{esc(vehicle['image'])}" alt="{esc(vehicle['imageAlt'])}" loading="lazy"></div>
+<div class="car-frame"><img src="{esc(self.media_url(vehicle['image']))}" alt="{esc(vehicle['imageAlt'])}" loading="lazy"></div>
 <div class="body">
 <span class="cat">{esc(vehicle['category'])}</span>
 <h3><a href="{esc(self.url('model/' + vehicle['slug'] + '/'))}">{esc(vehicle['name'])}</a></h3>
@@ -249,7 +256,7 @@ class Site:
 <a class="btn secondary" href="{esc(self.url(hero['secondaryCtaHref']))}">{esc(hero['secondaryCtaLabel'])}</a>
 </div>
 </div>
-<div class="car-frame"><img src="{esc(hero['image'])}" alt="{esc(hero['imageAlt'])}" fetchpriority="high"></div>
+<div class="car-frame"><img src="{esc(self.media_url(hero['image']))}" alt="{esc(hero['imageAlt'])}" fetchpriority="high"></div>
 </div></section>
 <section class="block"><div class="wrap">
 <h2 class="section-title">Model Subaru</h2>
@@ -319,7 +326,7 @@ class Site:
         body = f"""<div class="wrap">
 <p class="breadcrumb"><a href="{esc(self.url())}">Beranda</a> / <a href="{esc(self.url('model/'))}">Model</a> / {esc(vehicle['name'])}</p>
 <div class="detail-head">
-<div class="car-frame"><img src="{esc(vehicle['image'])}" alt="{esc(vehicle['imageAlt'])}" fetchpriority="high"></div>
+<div class="car-frame"><img src="{esc(self.media_url(vehicle['image']))}" alt="{esc(vehicle['imageAlt'])}" fetchpriority="high"></div>
 <div>
 <h1>{esc(vehicle['name'])}</h1>
 <p class="tagline">{esc(vehicle['tagline'])}</p>
@@ -482,7 +489,7 @@ class Site:
 
     def article_card(self, article):
         return f"""<article class="article-card">
-<div class="car-frame"><img src="{esc(article['image'])}" alt="{esc(article['imageAlt'])}" loading="lazy"></div>
+<div class="car-frame"><img src="{esc(self.media_url(article['image']))}" alt="{esc(article['imageAlt'])}" loading="lazy"></div>
 <p class="meta">{esc(article['category'])} &middot; {esc(format_date_id(article['date']))}</p>
 <h3><a href="{esc(self.url('berita/' + article['slug'] + '/'))}">{esc(article['title'])}</a></h3>
 <p>{esc(article['summary'])}</p>
@@ -507,7 +514,7 @@ class Site:
 <div class="prose">
 <h1>{esc(article['title'])}</h1>
 <p class="meta note">{esc(article['category'])} &middot; {esc(format_date_id(article['date']))} &middot; {esc(self.site['salesName'])}</p>
-<div class="car-frame" style="margin:18px 0"><img src="{esc(article['image'])}" alt="{esc(article['imageAlt'])}"></div>
+<div class="car-frame" style="margin:18px 0"><img src="{esc(self.media_url(article['image']))}" alt="{esc(article['imageAlt'])}"></div>
 {paragraphs}
 <div class="cta-row"><a class="btn wa" href="{esc(self.wa('Halo Mas Erik, saya ingin informasi Subaru.'))}" rel="noopener" target="_blank">Tanya via WhatsApp</a></div>
 </div>

@@ -30,8 +30,15 @@ produksi.
   model, detail BRZ/WRX, harga, promo, teknologi, berita, tentang, kontak,
   privasi, admin, dan sitemap.
 
+## CMS staging Python
+
+- Tes end-to-end lokal (`python3 -m unittest tests.test_cms`) lolos:
+  setup admin, login, edit popup, publish atomik ke symlink staging,
+  penolakan upload SVG, upload PNG valid, pemakaian media untuk popup,
+  publish ulang, dan rollback.
+- Hasil publish CMS tidak menyertakan folder admin browser lama.
+
 ## Belum diuji
 
-- Performa dan tampilan di STB produksi (membutuhkan deploy staging di STB).
-- CMS produksi dengan login/database (milestone berikutnya).
 - Lighthouse pada lingkungan hosting sebenarnya.
+- Cutover produksi `/subaru` (menunggu persetujuan pemilik).
