@@ -6,6 +6,7 @@ Tidak membutuhkan Node.js, database, atau framework: hanya Python 3 stdlib.
 Penggunaan: python3 build.py [--base /subaru] [--out dist]
 """
 import argparse
+import hashlib
 import html
 import json
 import shutil
@@ -52,6 +53,10 @@ class Site:
 
     def wa(self, message):
         return wa_link(self.site["whatsapp"], message)
+
+    def asset_url(self, path):
+        digest = hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
+        return f"{self.url(path)}?v={digest}"
 
     def nav(self, current):
         items = [
@@ -104,7 +109,7 @@ class Site:
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(self.canonical(path))}">
 {og_img}
-<link rel="stylesheet" href="{esc(self.url('assets/style.css'))}">
+<link rel="stylesheet" href="{esc(self.asset_url('assets/style.css'))}">
 {ld}
 </head>
 <body>
@@ -153,7 +158,7 @@ class Site:
 </div></footer>
 <a class="wa-float" href="{esc(self.wa('Halo Mas Erik, saya ingin informasi Subaru.'))}" rel="noopener" target="_blank">Chat WhatsApp</a>
 <script type="application/json" id="popup-data">{json.dumps(popup_cfg, ensure_ascii=False)}</script>
-<script src="{esc(self.url('assets/app.js'))}" defer></script>
+<script src="{esc(self.asset_url('assets/app.js'))}" defer></script>
 </body>
 </html>
 """
